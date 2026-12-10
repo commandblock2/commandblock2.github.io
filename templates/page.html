@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <title>{{ page.title }}</title>
+
+    <style>
+        body {
+            margin: 40px auto;
+            padding: 0 24px;
+            max-width: 850px;
+
+            background: #171717;
+            color: #e6e6e6;
+            font-family: system-ui, sans-serif;
+        }
+
+        a {
+            color: #cccccc;
+        }
+
+        pre {
+            overflow-x: auto;
+        }
+
+        img {
+            max-width: 100%;
+        }
+    </style>
+</head>
+<body>
+    <a href="{{ config.base_url }}">Back to home</a>
+
+    <article>
+        <h1>{{ page.title }}</h1>
+
+        <p>{{ page.date }}</p>
+
+        {{ page.content | safe }}
+    </article>
+</body>
+</html>

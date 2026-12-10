@@ -5,27 +5,30 @@
 
   interface Props {
     children: Snippet;
+    href?: string;
     onclick?: (event: MouseEvent) => void;
   }
 
-  let { children, onclick }: Props = $props();
+  let { children, href, onclick }: Props = $props();
 </script>
 
 <div class="card-host" use:revealBorder>
-  <button
-    type="button"
-    class="card"
-    use:revealItem={{
-      border: true,
-      hover: true,
-      click: true,
-    }}
-    {onclick}
-  >
-    <span class="reveal-press-content">
-      {@render children()}
-    </span>
-  </button>
+    <svelte:element
+        this={href ? 'a' : 'button'}
+        {href}
+        type={href ? undefined : 'button'}
+        class="card"
+        use:revealItem={{
+            border: true,
+            hover: true,
+            click: true
+        }}
+        {onclick}
+    >
+        <span class="reveal-press-content">
+            {@render children()}
+        </span>
+    </svelte:element>
 </div>
 
 <style>
@@ -47,6 +50,7 @@
     font: inherit;
     text-align: left;
     cursor: pointer;
+    text-decoration: none;
   }
 
   .reveal-press-content {

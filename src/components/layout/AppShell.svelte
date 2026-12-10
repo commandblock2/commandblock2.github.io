@@ -7,13 +7,22 @@
     rightPanel?: Snippet;
     footer?: Snippet;
     children?: Snippet;
+
+    sidebarOpen?: boolean;
   }
 
-  let { sidebar, topbar, rightPanel, footer, children }: Props = $props();
+  let {
+    sidebar,
+    topbar,
+    rightPanel,
+    footer,
+    children,
+    sidebarOpen = false,
+  }: Props = $props();
 </script>
 
 <div class="shell">
-  <aside class="sidebar">
+  <aside class="sidebar" class:mobile-open={sidebarOpen}>
     {@render sidebar?.()}
   </aside>
 
@@ -62,7 +71,7 @@
     min-height: 100dvh;
   }
 
-.sidebar {
+  .sidebar {
     position: sticky;
     top: 0;
     height: 100dvh;
@@ -72,7 +81,7 @@
 
     background: #202020;
     border-right: 1px solid #ffffff0d;
-}
+  }
 
   .workspace {
     display: flex;
@@ -144,6 +153,19 @@
 
     .sidebar {
       display: none;
+
+      position: fixed;
+      top: var(--topbar-height);
+      left: 0;
+
+      width: min(var(--sidebar-width), 85vw);
+      height: calc(100dvh - var(--topbar-height));
+
+      z-index: 19;
+    }
+
+    .sidebar.mobile-open {
+      display: block;
     }
 
     .columns {

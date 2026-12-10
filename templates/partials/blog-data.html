@@ -1,0 +1,40 @@
+{% set blog = get_section(path="blog/_index.md") %}
+{% set tags = get_taxonomy(kind="tags", required=false) %}
+{% set categories = get_taxonomy(kind="categories", required=false) %}
+
+<template id="zola-data">
+
+    {% for post in blog.pages %}
+        <div
+            data-post
+            data-title="{{ post.title }}"
+            data-permalink="{{ post.permalink }}"
+            data-date="{{ post.date }}"
+            data-reading-time="{{ post.reading_time }}"
+            data-description="{% if post.description %}{{ post.description }}{% elif post.summary %}{{ post.summary | striptags | truncate(length=180) }}{% else %}{{ post.content | striptags | truncate(length=180) }}{% endif %}"
+        ></div>
+    {% endfor %}
+
+    {% if tags %}
+        {% for tag in tags.items %}
+            <div
+                data-tag
+                data-name="{{ tag.name }}"
+                data-permalink="{{ tag.permalink }}"
+                data-page-count="{{ tag.page_count }}"
+            ></div>
+        {% endfor %}
+    {% endif %}
+
+    {% if categories %}
+        {% for category in categories.items %}
+            <div
+                data-category
+                data-name="{{ category.name }}"
+                data-permalink="{{ category.permalink }}"
+                data-page-count="{{ category.page_count }}"
+            ></div>
+        {% endfor %}
+    {% endif %}
+
+</template>

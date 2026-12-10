@@ -1,11 +1,19 @@
 <script lang="ts">
   import { type RevealContainerOptions } from "fluent-reveal-svelte";
   import Sidebar from "./components/layout/Sidebar.svelte";
+  import Topbar from "./components/layout/Topbar.svelte";
   import RevealGroup from "./components/ui/RevealGroup.svelte";
   import AppShell from "./components/layout/AppShell.svelte";
   import RevealCard from "./components/ui/RevealCard.svelte";
+  import type { BlogData } from "./types/zola";
+
+  interface Props {
+    data: BlogData;
+  }
+  let { data }: Props = $props();
 
   let count = $state(0);
+  let sidebarOpen = $state(false);
 
   const options: RevealContainerOptions = {
     border: {
@@ -45,7 +53,7 @@
 </script>
 
 <RevealGroup {options}>
-  <AppShell>
+  <AppShell {sidebarOpen}>
     {#snippet sidebar()}
       <Sidebar
         title="My Blog"
@@ -55,7 +63,10 @@
     {/snippet}
 
     {#snippet topbar()}
-      Home / Playground
+      <Topbar
+        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Playground" }]}
+        onMenuClick={() => (sidebarOpen = !sidebarOpen)}
+      />
     {/snippet}
 
     {#snippet rightPanel()}
@@ -68,25 +79,27 @@
       My Blog — Footer
     {/snippet}
 
-    <h1>Reveal Playground</h1>
-
-    <p>Move your mouse across the cards.</p>
+    <h1>Home</h1>
 
     <div class="cards">
-      {#each [1, 2, 3, 4] as n}
-        <RevealCard onclick={() => count++}>
+      {#each data.posts as post (post.permalink)}
+        <RevealCard href={post.permalink}>
           <span class="card-title">
-            Reveal Card {n}
+            {post.title}
           </span>
 
           <span class="card-description">
-            Hover or click to test the effect.
+            {post.description}
+          </span>
+
+          <span class="post-meta">
+            {post.date} · {post.readingTime} min read
           </span>
         </RevealCard>
+      {:else}
+        <p>No posts found.</p>
       {/each}
     </div>
-
-    <p>Total clicks: {count}</p>
   </AppShell>
 </RevealGroup>
 
@@ -112,5 +125,21 @@
     display: block;
     margin-top: 8px;
     color: #a0a0aa;
+  }
+
+  .post-meta {
+    display: block;
+    margin-top: 16px;
+    font-size: 0.8rem;
+    color: #909090;
+  }
+
+  .card-description {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+
+    margin-top: 8px;
+    color: #a0a0a0;
   }
 </style>

@@ -10,28 +10,33 @@
   const options: RevealContainerOptions = {
     border: {
       radius: 140,
-      color: "rgba(147, 229, 255, 0.95)",
+      color: "rgba(255, 255, 255, 0.65)",
       widthPx: 2,
+      fadeStopPct: 100,
     },
 
     hover: {
-      color: "rgba(127, 225, 255, 0.20)",
+      color: "rgba(255, 255, 255, 0.12)",
     },
 
     focus: {
       enabled: true,
+      color: "rgba(255, 255, 255, 0.8)",
+      glowPx: 0,
     },
 
     click: {
       enabled: true,
+      color: "rgba(255, 255, 255, 0.4)",
 
       press: {
         scale: 0.98,
+        transitionMs: 96,
       },
 
       ripple: {
         enabled: true,
-        durationMs: 980,
+        durationMs: 600,
       },
     },
 
@@ -86,6 +91,12 @@
 </RevealGroup>
 
 <style>
+  :global(body) {
+    margin: 0;
+    background: #171717;
+    color: #e6e6e6;
+  }
+
   .cards {
     display: grid;
     gap: 12px;

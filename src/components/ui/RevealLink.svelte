@@ -38,42 +38,63 @@
 </div>
 
 <style>
-    .link-host {
-        border-radius: 8px;
-    }
+.link-host {
+    /* Independent reveal parameters */
+    --reveal-radius: 60px;
+    --reveal-border-width: 1px;
+    --reveal-border-color: rgba(255, 255, 255, 0.5);
+    --reveal-border-fade-stop: 100%;
+    --reveal-border-transition: 150ms;
 
-    .link {
-        display: block;
-        padding: 12px 16px;
+    --reveal-hover-color: rgba(255, 255, 255, 0.1);
+    --reveal-click-color: rgba(255, 255, 255, 0.3);
 
-        border-radius: inherit;
-        border: 1px solid transparent;
+    --reveal-focus-color: rgba(255, 255, 255, 0.8);
+    --reveal-focus-width: 1px;
+    --reveal-focus-offset: -2px;
+    --reveal-focus-glow: 0px;
+    --reveal-focus-glow-soft: 0px;
 
-        color: #aaaab6;
-        text-decoration: none;
-        font-size: 0.875rem;
-        font-weight: 600;
+    width: 100%;
+    border-radius: 0;
+}
 
-        transition: color 150ms ease;
-    }
+.link {
+    display: flex;
+    align-items: center;
 
-    .link:hover {
-        color: #ffffff;
-    }
+    width: 100%;
+    min-height: 40px;
+    padding: 0 24px;
 
-    .link.active {
-        background-color: #ffffff12;
-        color: #ffffff;
-    }
+    border-radius: 0;
+    border: 0;
 
-    .link:focus-visible {
-        outline: 2px solid #8adfff;
-        outline-offset: 3px;
-    }
+    color: #e6e6e6;
+    background: transparent;
 
-    .reveal-press-content {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-    }
+    text-decoration: none;
+    font-size: 0.875rem;
+    font-weight: 400;
+}
+
+.link:hover {
+    background-color: #ffffff08;
+}
+
+.link.active {
+    background-color: #ffffff15;
+    color: #ffffff;
+}
+
+.link:focus-visible {
+    outline: 1px solid #cccccc;
+    outline-offset: -2px;
+}
+
+.reveal-press-content {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
 </style>

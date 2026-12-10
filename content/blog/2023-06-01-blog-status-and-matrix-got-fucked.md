@@ -1,6 +1,7 @@
 +++
 title = "Blog status"
 date =  2023-06-01
+[taxonomies]
 categories =  ["self-hosting", "blogging"]
 tags =  ["sys-admin", "meta", "en-us"]
 +++

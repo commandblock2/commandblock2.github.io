@@ -1,6 +1,7 @@
 +++
 title = "Bricking One Plus ACE Racing"
 date =  2023-01-25
+[taxonomies]
 categories =  ["owned-device", "embedded-and-mobile", "android-phone"]
 tags =  ["android", "flashing", "major-fuckup", "work-in-progress", "zh-cn"]
 +++

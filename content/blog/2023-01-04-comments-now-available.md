@@ -1,6 +1,7 @@
 +++
 title = "Comments are now available"
 date =  2023-01-04
+[taxonomies]
 categories =  ["self-hosting", "blogging"]
 tags =  ["sys-admin", "meta", "zh-cn"]
 +++

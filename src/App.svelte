@@ -6,6 +6,9 @@
   import AppShell from "./components/layout/AppShell.svelte";
   import RevealCard from "./components/ui/RevealCard.svelte";
   import type { BlogData } from "./types/zola";
+  import TagCloud from "./components/layout/TagCloud.svelte";
+  import PostList from "./components/layout/PostList.svelte";
+  import RightPanel from "./components/layout/RightPanel.svelte";
 
   interface Props {
     data: BlogData;
@@ -64,42 +67,44 @@
 
     {#snippet topbar()}
       <Topbar
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Playground" }]}
+        breadcrumbs={data.breadcrumbs}
         onMenuClick={() => (sidebarOpen = !sidebarOpen)}
       />
     {/snippet}
 
     {#snippet rightPanel()}
-      <h3>Debug Panel</h3>
-
-      <p>Clicks: {count}</p>
+      <RightPanel tags={data.tags} />
     {/snippet}
 
     {#snippet footer()}
       My Blog — Footer
     {/snippet}
 
-    <h1>Home</h1>
+    <h1>{data.title}</h1>
 
-    <div class="cards">
-      {#each data.posts as post (post.permalink)}
-        <RevealCard href={post.permalink}>
-          <span class="card-title">
-            {post.title}
-          </span>
+    {#if data.view === "tags"}
+      <TagCloud tags={data.tags} />
+    {:else if data.view === "tag"}
+      <PostList posts={data.posts} />
+    {:else}
+      <div class="cards">
+        {#each data.posts as post (post.permalink)}
+          <RevealCard href={post.permalink}>
+            <span class="card-title">
+              {post.title}
+            </span>
 
-          <span class="card-description">
-            {post.description}
-          </span>
+            <span class="card-description">
+              {post.description}
+            </span>
 
-          <span class="post-meta">
-            {post.date} · {post.readingTime} min read
-          </span>
-        </RevealCard>
-      {:else}
-        <p>No posts found.</p>
-      {/each}
-    </div>
+            <span class="post-meta">
+              {post.date} · {post.readingTime} min read
+            </span>
+          </RevealCard>
+        {/each}
+      </div>
+    {/if}
   </AppShell>
 </RevealGroup>
 

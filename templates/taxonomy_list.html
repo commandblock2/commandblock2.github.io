@@ -1,0 +1,11 @@
+<h1>{{ taxonomy.name | capitalize }}</h1>
+
+<ul>
+    {% for term in terms %}
+        <li>
+            <a href="{{ term.permalink }}">
+                {{ term.name }} ({{ term.page_count }})
+            </a>
+        </li>
+    {% endfor %}
+</ul>

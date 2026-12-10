@@ -12,6 +12,7 @@ if (!target) {
 }
 
 const data = loadBlogData();
+console.log(data)
 
 const app = mount(App, {
     target,

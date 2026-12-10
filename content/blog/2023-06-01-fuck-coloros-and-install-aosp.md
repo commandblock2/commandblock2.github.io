@@ -1,6 +1,7 @@
 +++
 title = "Removed CoLoRoS and installed AOSP"
 date =  2023-06-01
+[taxonomies]
 categories =  ["owned-device", "embedded-and-mobile", "android-phone"]
 tags =  ["android", "flashing", "work-in-progress", "en-us"]
 +++

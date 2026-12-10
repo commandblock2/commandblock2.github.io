@@ -1,6 +1,7 @@
 +++
 title = "上周末(也许还有这周的)小海陀滑雪"
 date =  2023-01-18
+[taxonomies]
 categories =  ["personal-experience", "sport"]
 tags =  ["ski", "zh-cn"]
 +++

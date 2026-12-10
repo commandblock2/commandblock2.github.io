@@ -1,6 +1,7 @@
 +++
 title = "Trojan for Normies"
 date =  2022-12-13
+[taxonomies]
 categories =  ["tutorial"]
 tags =  ["for-normies", "zh-cn"]
 +++

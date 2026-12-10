@@ -1,6 +1,7 @@
 +++
 title = "Minecraft Server Infrastructure"
 date =  2022-12-26
+[taxonomies]
 categories =  ["gaming", "minecraft"]
 tags =  ["minecraft", "zh-cn"]
 +++

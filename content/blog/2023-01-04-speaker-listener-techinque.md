@@ -1,6 +1,7 @@
 +++
 title = "Speaker-Listener Technique"
 date =  2023-01-04
+[taxonomies]
 categories =  ["tutorial"]
 tags =  ["for-everyone", "psychology", "en-us/zh-cn"]
 +++

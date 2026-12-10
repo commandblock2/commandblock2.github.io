@@ -1,9 +1,10 @@
 import type {
     BlogData,
     Post,
-    TaxonomyTerm
+    TaxonomyTerm,
+    PageView,
+    Breadcrumb
 } from '../types/zola';
-
 export function loadBlogData(): BlogData {
     const template =
         document.querySelector<HTMLTemplateElement>('#zola-data');
@@ -34,9 +35,25 @@ export function loadBlogData(): BlogData {
         }));
     }
 
+    const breadcrumbs: Breadcrumb[] = Array.from(
+        root.querySelectorAll<HTMLElement>('[data-crumb]')
+    ).map(({ dataset }) => ({
+        label: dataset.label ?? '',
+        href: dataset.href
+    }));
+
+    const rawView = template.dataset.view;
+
+    const view: PageView =
+        rawView === 'tags' || rawView === 'tag'
+            ? rawView
+            : 'home';
+
     return {
         posts,
         tags: loadTerms('[data-tag]'),
-        categories: loadTerms('[data-category]')
+        view,
+        title: template.dataset.title ?? 'Home',
+        breadcrumbs
     };
 }

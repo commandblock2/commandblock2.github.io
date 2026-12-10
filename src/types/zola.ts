@@ -15,5 +15,15 @@ export interface TaxonomyTerm {
 export interface BlogData {
     posts: Post[];
     tags: TaxonomyTerm[];
-    categories: TaxonomyTerm[];
+
+    view: PageView;
+    title: string;
+    breadcrumbs: Breadcrumb[];
+}
+
+export type PageView = 'home' | 'tags' | 'tag';
+
+export interface Breadcrumb {
+    label: string;
+    href?: string;
 }

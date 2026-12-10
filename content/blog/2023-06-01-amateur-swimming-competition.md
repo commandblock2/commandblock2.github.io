@@ -1,6 +1,7 @@
 +++
 title = "Amateur Swimming Competition (butter fly)"
 date =  2023-06-01
+[taxonomies]
 categories =  ["personal-experience", "sport"]
 tags =  ["work-in-progress", "en-us"]
 +++

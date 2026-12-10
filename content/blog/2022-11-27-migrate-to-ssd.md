@@ -1,6 +1,7 @@
 +++
 title = "Migrating to SSD (Homeserver)"
 date =  2022-11-27
+[taxonomies]
 categories =  ["self-hosting"]
 tags =  ["sys-admin", "zh-cn", "problem-solving"]
 +++

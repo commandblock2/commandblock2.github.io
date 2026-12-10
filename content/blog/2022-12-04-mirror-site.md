@@ -1,6 +1,7 @@
 +++
 title = "Site Mirror | Blog Alternative Address"
 date =  2022-12-03
+[taxonomies]
 categories =  ["self-hosting", "blogging"]
 tags =  ["sys-admin", "meta", "en-us"]
 +++

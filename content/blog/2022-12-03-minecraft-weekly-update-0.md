@@ -1,6 +1,7 @@
 +++
 title = "Minecraft Server Status Weekly Update 0"
 date =  2022-12-03
+[taxonomies]
 categories =  ["gaming", "minecraft"]
 tags =  ["minecraft", "zh-cn"]
 +++

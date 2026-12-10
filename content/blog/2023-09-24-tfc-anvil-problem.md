@@ -1,6 +1,7 @@
 +++
 title = "TFC的铁砧问题"
 date =  2023-09-24
+[taxonomies]
 categories =  ["algorithm"]
 tags =  ["problem-solving", "dynamic-programming", "zh-cn"]
 +++

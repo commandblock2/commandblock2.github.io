@@ -1,6 +1,7 @@
 +++
 title = "FUCK wordpress"
 date =  2022-11-26
+[taxonomies]
 categories =  ["self-hosting", "blogging"]
 tags =  ["sys-admin", "meta", "en-us/zh-cn"]
 +++

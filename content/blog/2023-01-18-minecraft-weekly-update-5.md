@@ -1,6 +1,7 @@
 +++
 title = "Minecraft Server Status Weekly Update 5"
 date =  2023-01-18
+[taxonomies]
 categories =  ["gaming", "minecraft"]
 tags =  ["minecraft", "procrastinated", "zh-cn"]
 +++

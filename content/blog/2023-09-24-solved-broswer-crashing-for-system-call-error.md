@@ -1,6 +1,7 @@
 +++
 title = "No more browser crashing because of syscall errors"
 date =  2023-09-24
+[taxonomies]
 categories =  ["open-source"]
 tags =  ["sys-admin", "problem-solving", "gdb", "gentoo"]
 +++

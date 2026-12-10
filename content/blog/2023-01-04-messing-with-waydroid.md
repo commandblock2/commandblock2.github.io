@@ -1,6 +1,7 @@
 +++
 title = "Messing With Waydroid"
 date =  2023-01-04
+[taxonomies]
 categories =  ["open-source", "fixing-my-unique-problem-and-report"]
 tags =  ["linux-kernel-config", "waydroid", "extremely-long", "en-us", "mirror", "problem-solving"]
 +++

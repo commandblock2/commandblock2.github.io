@@ -1,0 +1,34 @@
+{
+  "name": "commandblock2.github.io",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "vite"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/commandblock2/commandblock2.github.io.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/commandblock2/commandblock2.github.io/issues"
+  },
+  "homepage": "https://github.com/commandblock2/commandblock2.github.io#readme",
+  "dependencies": {
+    "fluent-reveal-svelte": "^0.1.2",
+    "svelte": "^5.60.2"
+  },
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tsconfig/svelte": "^5.0.9",
+    "oxfmt": "^0.82.0",
+    "oxlint": "^1.97.0",
+    "tsrs": "^7.1.0-rc.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.2"
+  }
+}

@@ -1,8 +1,20 @@
-{% extends "base.html" %}
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
 
-{% block content %}
-<h1 class="title">
-  This is my blog made with Zola.
-</h1>
-<p><a href="{{ get_url(path='@/blog/_index.md') }}">Posts</a>.</p>
-{% endblock content %}
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>My Blog</title>
+
+    {% if config.mode == "serve" %}
+    <script type="module" src="http://127.0.0.1:5173/@vite/client"></script>
+
+    <script type="module" src="http://127.0.0.1:5173/src/main.ts"></script>
+    {% endif %}
+  </head>
+
+  <body>
+    <div id="app"></div>
+  </body>
+</html>

@@ -9,6 +9,7 @@
   import TagCloud from "./components/layout/TagCloud.svelte";
   import PostList from "./components/layout/PostList.svelte";
   import RightPanel from "./components/layout/RightPanel.svelte";
+  import CategoryList from "./components/layout/CategoryList.svelte";
 
   interface Props {
     data: BlogData;
@@ -80,31 +81,50 @@
       My Blog — Footer
     {/snippet}
 
-    <h1>{data.title}</h1>
+<h1>{data.title}</h1>
 
-    {#if data.view === "tags"}
-      <TagCloud tags={data.tags} />
-    {:else if data.view === "tag"}
-      <PostList posts={data.posts} />
-    {:else}
-      <div class="cards">
+{#if data.view === "tags"}
+
+    <TagCloud tags={data.tags} />
+
+{:else if data.view === "categories"}
+
+  <CategoryList
+    categories={data.categories}
+    posts={data.posts}
+/>
+
+{:else if data.view === "tag" || data.view === "category"}
+
+    <PostList posts={data.posts} />
+
+{:else if data.view === "home"}
+
+    <div class="cards">
         {#each data.posts as post (post.permalink)}
-          <RevealCard href={post.permalink}>
-            <span class="card-title">
-              {post.title}
-            </span>
+            <RevealCard href={post.permalink}>
+                <span class="card-title">
+                    {post.title}
+                </span>
 
-            <span class="card-description">
-              {post.description}
-            </span>
+                <span class="card-description">
+                    {post.description}
+                </span>
 
-            <span class="post-meta">
-              {post.date} · {post.readingTime} min read
-            </span>
-          </RevealCard>
+                <span class="post-meta">
+                    {post.date} · {post.readingTime} min read
+                </span>
+            </RevealCard>
+        {:else}
+            <p>No posts found.</p>
         {/each}
-      </div>
-    {/if}
+    </div>
+
+{:else}
+
+    <p>Unknown page type.</p>
+
+{/if}
   </AppShell>
 </RevealGroup>
 

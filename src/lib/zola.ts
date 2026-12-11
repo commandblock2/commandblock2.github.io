@@ -17,13 +17,24 @@ export function loadBlogData(): BlogData {
 
     const posts: Post[] = Array.from(
         root.querySelectorAll<HTMLElement>('[data-post]')
-    ).map(({ dataset }) => ({
-        title: dataset.title ?? '',
-        permalink: dataset.permalink ?? '',
-        description: dataset.description ?? '',
-        date: dataset.date ?? '',
-        readingTime: Number(dataset.readingTime ?? 0)
-    }));
+    ).map(element => {
+        const { dataset } = element;
+        return {
+            title: dataset.title ?? '',
+            permalink: dataset.permalink ?? '',
+            description: dataset.description ?? '',
+            date: dataset.date ?? '',
+            readingTime: Number(dataset.readingTime ?? 0),
+
+            categories: Array.from(
+                element.querySelectorAll<HTMLElement>(
+                    '[data-post-category]'
+                )
+            ).map(category =>
+                category.dataset.postCategory ?? ''
+            ).filter(Boolean)
+        };
+    });
 
     function loadTerms(selector: string): TaxonomyTerm[] {
         return Array.from(
@@ -45,13 +56,18 @@ export function loadBlogData(): BlogData {
     const rawView = template.dataset.view;
 
     const view: PageView =
-        rawView === 'tags' || rawView === 'tag'
+        rawView === 'tags' ||
+            rawView === 'tag' ||
+            rawView === 'categories' ||
+            rawView === 'category'
             ? rawView
             : 'home';
+
 
     return {
         posts,
         tags: loadTerms('[data-tag]'),
+        categories: loadTerms('[data-category]'),
         view,
         title: template.dataset.title ?? 'Home',
         breadcrumbs

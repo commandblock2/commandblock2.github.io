@@ -1,85 +1,86 @@
 {% set tags = get_taxonomy(kind="tags", required=false) %}
+{% set categories = get_taxonomy(kind="categories", required=false) %}
+{% set blog = get_section(path="blog/_index.md") %}
 
 {% if term is defined %}
 
-    {% set view = "tag" %}
+    {% if taxonomy.name == "categories" %}
+        {% set view = "category" %}
+    {% else %}
+        {% set view = "tag" %}
+    {% endif %}
+
     {% set title = term.name %}
     {% set posts = term.pages %}
 
 {% elif taxonomy is defined %}
 
-    {% set view = "tags" %}
-    {% set title = "Tags" %}
-    {% set posts = [] %}
+    {% if taxonomy.name == "categories" %}
+        {% set view = "categories" %}
+        {% set title = "Categories" %}
+        {% set posts = blog.pages %}
+    {% else %}
+        {% set view = "tags" %}
+        {% set title = "Tags" %}
+        {% set posts = [] %}
+    {% endif %}
 
 {% else %}
 
-    {% set blog = get_section(path="blog/_index.md") %}
     {% set view = "home" %}
     {% set title = "Home" %}
     {% set posts = blog.pages %}
 
 {% endif %}
+<template id="zola-data" data-view="{{ view }}" data-title="{{ title }}">
+  {# Breadcrumbs #} {% if view == "home" %}
 
-<template
-    id="zola-data"
-    data-view="{{ view }}"
-    data-title="{{ title }}"
->
+  <div data-crumb data-label="Home"></div>
 
-    {# Breadcrumbs #}
+  {% else %}
 
-    {% if view == "home" %}
+  <div data-crumb data-label="Home" data-href="{{ config.base_url }}"></div>
 
-        <div data-crumb data-label="Home"></div>
+  {% if view == "tag" %}
+  <div data-crumb data-label="Tags" data-href="{{ tags.permalink }}"></div>
+  {% elif view == "category" %}
+  <div
+    data-crumb
+    data-label="Categories"
+    data-href="{{ categories.permalink }}"
+  ></div>
+  {% endif %}
 
-    {% else %}
+  <div data-crumb data-label="{{ title }}"></div>
 
-        <div
-            data-crumb
-            data-label="Home"
-            data-href="{{ config.base_url }}"
-        ></div>
-
-        {% if view == "tag" %}
-            <div
-                data-crumb
-                data-label="Tags"
-                data-href="{{ tags.permalink }}"
-            ></div>
-        {% endif %}
-
-        <div
-            data-crumb
-            data-label="{{ title }}"
-        ></div>
-
-    {% endif %}
-
-    {# Posts #}
-
-    {% for post in posts %}
-        <div
-            data-post
-            data-title="{{ post.title }}"
-            data-permalink="{{ post.permalink }}"
-            data-date="{{ post.date }}"
-            data-reading-time="{{ post.reading_time }}"
-            data-description="{% if post.description %}{{ post.description }}{% elif post.summary %}{{ post.summary | striptags | truncate(length=180) }}{% else %}{{ post.content | striptags | truncate(length=180) }}{% endif %}"
-        ></div>
-    {% endfor %}
-
-    {# Tags #}
-
-    {% if tags %}
-        {% for tag in tags.items %}
-            <div
-                data-tag
-                data-name="{{ tag.name }}"
-                data-permalink="{{ tag.permalink }}"
-                data-page-count="{{ tag.page_count }}"
-            ></div>
-        {% endfor %}
-    {% endif %}
-
+  {% endif %} {# Posts #} {% for post in posts %}
+  <div
+    data-post
+    data-title="{{ post.title }}"
+    data-permalink="{{ post.permalink }}"
+    data-date="{{ post.date }}"
+    data-reading-time="{{ post.reading_time }}"
+    data-description="{% if post.description %}{{ post.description }}{% elif post.summary %}{{ post.summary | striptags | truncate(length=180) }}{% else %}{{ post.content | striptags | truncate(length=180) }}{% endif %}"
+  >
+    {% if post.taxonomies.categories is defined %} {% for category in
+    post.taxonomies.categories %}
+    <span data-post-category="{{ category }}"></span>
+    {% endfor %} {% endif %}
+  </div>
+  {% endfor %} {# Tags #} {% if tags %} {% for tag in tags.items %}
+  <div
+    data-tag
+    data-name="{{ tag.name }}"
+    data-permalink="{{ tag.permalink }}"
+    data-page-count="{{ tag.page_count }}"
+  ></div>
+  {% endfor %} {% endif %} {% if categories %} {% for category in
+  categories.items %}
+  <div
+    data-category
+    data-name="{{ category.name }}"
+    data-permalink="{{ category.permalink }}"
+    data-page-count="{{ category.page_count }}"
+  ></div>
+  {% endfor %} {% endif %}
 </template>

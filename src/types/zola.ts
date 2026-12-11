@@ -4,6 +4,8 @@ export interface Post {
     description: string;
     date: string;
     readingTime: number;
+
+    categories: string[];
 }
 
 export interface TaxonomyTerm {
@@ -15,13 +17,14 @@ export interface TaxonomyTerm {
 export interface BlogData {
     posts: Post[];
     tags: TaxonomyTerm[];
+    categories: TaxonomyTerm[];
 
     view: PageView;
     title: string;
     breadcrumbs: Breadcrumb[];
 }
 
-export type PageView = 'home' | 'tags' | 'tag';
+export type PageView = 'home' | 'tags' | 'tag' | 'categories' | 'category';
 
 export interface Breadcrumb {
     label: string;

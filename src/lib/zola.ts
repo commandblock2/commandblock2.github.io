@@ -32,6 +32,13 @@ export function loadBlogData(): BlogData {
                 )
             ).map(category =>
                 category.dataset.postCategory ?? ''
+            ).filter(Boolean),
+            tags: Array.from(
+                element.querySelectorAll<HTMLElement>(
+                    '[data-post-tag]'
+                )
+            ).map(tag =>
+                tag.dataset.postTag ?? ''
             ).filter(Boolean)
         };
     });

@@ -1,37 +1,13 @@
-{% set tags = get_taxonomy(kind="tags", required=false) %}
-{% set categories = get_taxonomy(kind="categories", required=false) %}
-{% set blog = get_section(path="blog/_index.md") %}
-
-{% if term is defined %}
-
-    {% if taxonomy.name == "categories" %}
-        {% set view = "category" %}
-    {% else %}
-        {% set view = "tag" %}
-    {% endif %}
-
-    {% set title = term.name %}
-    {% set posts = term.pages %}
-
-{% elif taxonomy is defined %}
-
-    {% if taxonomy.name == "categories" %}
-        {% set view = "categories" %}
-        {% set title = "Categories" %}
-        {% set posts = blog.pages %}
-    {% else %}
-        {% set view = "tags" %}
-        {% set title = "Tags" %}
-        {% set posts = [] %}
-    {% endif %}
-
-{% else %}
-
-    {% set view = "home" %}
-    {% set title = "Home" %}
-    {% set posts = blog.pages %}
-
-{% endif %}
+{% set tags = get_taxonomy(kind="tags", required=false) %} {% set categories =
+get_taxonomy(kind="categories", required=false) %} {% set blog =
+get_section(path="blog/_index.md") %} {% if term is defined %} {% if
+taxonomy.name == "categories" %} {% set view = "category" %} {% else %} {% set
+view = "tag" %} {% endif %} {% set title = term.name %} {% set posts =
+term.pages %} {% elif taxonomy is defined %} {% if taxonomy.name == "categories"
+%} {% set view = "categories" %} {% set title = "Categories" %} {% else %} {%
+set view = "tags" %} {% set title = "Tags" %} {% endif %} {% set posts =
+blog.pages %} {% else %} {% set view = "home" %} {% set title = "Home" %} {% set
+posts = blog.pages %} {% endif %}
 <template id="zola-data" data-view="{{ view }}" data-title="{{ title }}">
   {# Breadcrumbs #} {% if view == "home" %}
 
@@ -65,6 +41,9 @@
     {% if post.taxonomies.categories is defined %} {% for category in
     post.taxonomies.categories %}
     <span data-post-category="{{ category }}"></span>
+    {% endfor %} {% endif %} {% if post.taxonomies.tags is defined %} {% for tag
+    in post.taxonomies.tags %}
+    <span data-post-tag="{{ tag }}"></span>
     {% endfor %} {% endif %}
   </div>
   {% endfor %} {# Tags #} {% if tags %} {% for tag in tags.items %}

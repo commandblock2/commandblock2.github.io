@@ -1,11 +1,1 @@
-<h1>{{ term.name }}</h1>
-
-<ul>
-    {% for post in term.pages %}
-        <li>
-            <a href="{{ post.permalink }}">
-                {{ post.title }}
-            </a>
-        </li>
-    {% endfor %}
-</ul>
+{% include "index.html" %}

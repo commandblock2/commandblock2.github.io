@@ -6,6 +6,7 @@ export interface Post {
     readingTime: number;
 
     categories: string[];
+    tags: string[];
 }
 
 export interface TaxonomyTerm {

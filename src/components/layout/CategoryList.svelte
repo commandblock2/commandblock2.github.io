@@ -55,6 +55,7 @@
     <div
       class="selector"
       class:selected={isSelected}
+      class:secondary={parentPath.length > 0}
       style:--depth={parentPath.length}
     >
       <RevealButton
@@ -101,7 +102,7 @@
       <div
         class="children-clip"
         transition:slide={{
-          duration: prefersReducedMotion.current ? 0 : 260,
+          duration: prefersReducedMotion.current ? 0 : 240,
           easing: cubicOut,
         }}
       >
@@ -282,14 +283,22 @@
     overflow: hidden;
   }
 
+  .selector.secondary {
+    transform-origin: center center;
+
+    animation: child-enter 240ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  }
+
   @keyframes child-enter {
     from {
-      transform: translateY(-16px);
+      transform: translateY(calc(-1 * var(--row-height))) scale(0.96);
+
       opacity: 0;
     }
 
     to {
-      transform: translateY(0);
+      transform: translateY(0) scale(1);
+
       opacity: 1;
     }
   }
@@ -334,7 +343,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .category-children {
+    .selector.secondary {
       animation: none;
     }
 

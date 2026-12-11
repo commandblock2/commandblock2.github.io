@@ -10,6 +10,7 @@
   import PostList from "./components/layout/PostList.svelte";
   import RightPanel from "./components/layout/RightPanel.svelte";
   import CategoryList from "./components/layout/CategoryList.svelte";
+  import TagBrowser from './components/layout/TagBrowser.svelte';
 
   interface Props {
     data: BlogData;
@@ -85,7 +86,10 @@
 
 {#if data.view === "tags"}
 
-    <TagCloud tags={data.tags} />
+        <TagBrowser
+        tags={data.tags}
+        posts={data.posts}
+    />
 
 {:else if data.view === "categories"}
 

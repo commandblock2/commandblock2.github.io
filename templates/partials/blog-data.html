@@ -6,10 +6,11 @@ view = "tag" %} {% endif %} {% set title = term.name %} {% set posts =
 term.pages %} {% elif taxonomy is defined %} {% if taxonomy.name == "categories"
 %} {% set view = "categories" %} {% set title = "Categories" %} {% else %} {%
 set view = "tags" %} {% set title = "Tags" %} {% endif %} {% set posts =
-blog.pages %} {% elif section is defined and section.path == "/archives/" %} {%
-set view = "archives" %} {% set title = "Archives" %} {% set posts = blog.pages
-%} {% else %} {% set view = "home" %} {% set title = "Home" %} {% set posts =
-blog.pages %} {% endif %}
+blog.pages %} {% elif page is defined %} {% set view = "page" %} {% set title =
+page.title %} {% set posts = [] %} {% elif section is defined and section.path
+== "/archives/" %} {% set view = "archives" %} {% set title = "Archives" %} {%
+set posts = blog.pages %} {% else %} {% set view = "home" %} {% set title =
+"Home" %} {% set posts = blog.pages %} {% endif %}
 <template id="zola-data" data-view="{{ view }}" data-title="{{ title }}">
   {# Breadcrumbs #} {% if view == "home" %}
 
@@ -65,3 +66,12 @@ blog.pages %} {% endif %}
   ></div>
   {% endfor %} {% endif %}
 </template>
+{% if view == "page" %}
+    <template
+        id="zola-page-content"
+        data-date="{% if page.date %}{{ page.date }}{% endif %}"
+        data-reading-time="{{ page.reading_time }}"
+    >
+        {{ page.content | safe }}
+    </template>
+{% endif %}

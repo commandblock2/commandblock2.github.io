@@ -23,6 +23,8 @@ export interface BlogData {
     view: PageView;
     title: string;
     breadcrumbs: Breadcrumb[];
+
+    page?: ContentPage;
 }
 
 export type PageView =
@@ -31,8 +33,15 @@ export type PageView =
     | 'tag'
     | 'categories'
     | 'category'
-    | 'archives';
-    
+    | 'archives'
+    | 'page';
+
+export interface ContentPage {
+    html: string;
+    date: string;
+    readingTime: number;
+}
+
 export interface Breadcrumb {
     label: string;
     href?: string;

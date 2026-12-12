@@ -3,7 +3,8 @@ import type {
     Post,
     TaxonomyTerm,
     PageView,
-    Breadcrumb
+    Breadcrumb,
+    ContentPage
 } from '../types/zola';
 export function loadBlogData(): BlogData {
     const template =
@@ -67,9 +68,29 @@ export function loadBlogData(): BlogData {
             rawView === 'tag' ||
             rawView === 'categories' ||
             rawView === 'category' ||
-            rawView === 'archives'
+            rawView === 'archives' ||
+            rawView === 'page'
             ? rawView
             : 'home';
+
+    const pageTemplate =
+        document.querySelector<HTMLTemplateElement>(
+            '#zola-page-content'
+        );
+
+    if (view === 'page' && !pageTemplate) {
+        throw new Error('Missing Zola page content');
+    }
+
+    const page: ContentPage | undefined = pageTemplate
+        ? {
+            html: pageTemplate.innerHTML,
+            date: pageTemplate.dataset.date ?? '',
+            readingTime: Number(
+                pageTemplate.dataset.readingTime ?? 0
+            )
+        }
+        : undefined;
 
 
     return {
@@ -78,6 +99,7 @@ export function loadBlogData(): BlogData {
         categories: loadTerms('[data-category]'),
         view,
         title: template.dataset.title ?? 'Home',
-        breadcrumbs
+        breadcrumbs,
+        ...(page ? { page } : {})
     };
 }

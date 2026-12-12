@@ -25,8 +25,14 @@ export interface BlogData {
     breadcrumbs: Breadcrumb[];
 }
 
-export type PageView = 'home' | 'tags' | 'tag' | 'categories' | 'category';
-
+export type PageView =
+    | 'home'
+    | 'tags'
+    | 'tag'
+    | 'categories'
+    | 'category'
+    | 'archives';
+    
 export interface Breadcrumb {
     label: string;
     href?: string;

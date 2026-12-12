@@ -11,6 +11,7 @@
   import RightPanel from "./components/layout/RightPanel.svelte";
   import CategoryList from "./components/layout/CategoryList.svelte";
   import TagBrowser from './components/layout/TagBrowser.svelte';
+  import ArchiveList from './components/layout/ArchiveList.svelte';
 
   interface Props {
     data: BlogData;
@@ -101,6 +102,10 @@
 {:else if data.view === "tag" || data.view === "category"}
 
     <PostList posts={data.posts} />
+
+{:else if data.view === "archives"}
+
+    <ArchiveList posts={data.posts} />
 
 {:else if data.view === "home"}
 

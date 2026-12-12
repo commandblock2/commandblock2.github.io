@@ -6,8 +6,10 @@ view = "tag" %} {% endif %} {% set title = term.name %} {% set posts =
 term.pages %} {% elif taxonomy is defined %} {% if taxonomy.name == "categories"
 %} {% set view = "categories" %} {% set title = "Categories" %} {% else %} {%
 set view = "tags" %} {% set title = "Tags" %} {% endif %} {% set posts =
-blog.pages %} {% else %} {% set view = "home" %} {% set title = "Home" %} {% set
-posts = blog.pages %} {% endif %}
+blog.pages %} {% elif section is defined and section.path == "/archives/" %} {%
+set view = "archives" %} {% set title = "Archives" %} {% set posts = blog.pages
+%} {% else %} {% set view = "home" %} {% set title = "Home" %} {% set posts =
+blog.pages %} {% endif %}
 <template id="zola-data" data-view="{{ view }}" data-title="{{ title }}">
   {# Breadcrumbs #} {% if view == "home" %}
 

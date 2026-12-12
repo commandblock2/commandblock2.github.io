@@ -66,7 +66,8 @@ export function loadBlogData(): BlogData {
         rawView === 'tags' ||
             rawView === 'tag' ||
             rawView === 'categories' ||
-            rawView === 'category'
+            rawView === 'category' ||
+            rawView === 'archives'
             ? rawView
             : 'home';
 

@@ -5,6 +5,15 @@ export default defineConfig({
     plugins: [svelte()],
 
     publicDir: false,
+    base: './',
+
+    build: {
+        outDir: 'static/bundle',
+        manifest: 'manifest.json',
+        rolldownOptions: {
+            input: 'src/main.ts'
+        }
+    },
 
     server: {
         host: '127.0.0.1',

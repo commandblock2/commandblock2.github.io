@@ -11,6 +11,13 @@
     <script type="module" src="http://127.0.0.1:5173/@vite/client"></script>
 
     <script type="module" src="http://127.0.0.1:5173/src/main.ts"></script>
+    {% elif config.mode == "build" %}
+    {% set manifest = load_data(path="static/bundle/manifest.json") %}
+    {% set entry = manifest["src/main.ts"] %}
+    {% for css in entry.css %}
+    <link rel="stylesheet" href="/bundle/{{ css }}" />
+    {% endfor %}
+    <script type="module" src="/bundle/{{ entry.file }}"></script>
     {% endif %}
   </head>
 

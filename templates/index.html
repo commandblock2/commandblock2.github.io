@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>My Blog</title>
+
+    {% if config.mode == "serve" %}
+    <script type="module" src="http://127.0.0.1:5173/@vite/client"></script>
+
+    <script type="module" src="http://127.0.0.1:5173/src/main.ts"></script>
+    {% elif config.mode == "build" %}
+    {% set manifest = load_data(path="static/bundle/manifest.json") %}
+    {% set entry = manifest["src/main.ts"] %}
+    {% for css in entry.css %}
+    <link rel="stylesheet" href="/bundle/{{ css }}" />
+    {% endfor %}
+    <script type="module" src="/bundle/{{ entry.file }}"></script>
+    {% endif %}
+  </head>
+
+<body>
+    {% include "partials/blog-data.html" %}
+
+    <div id="app"></div>
+</body>
+</html>

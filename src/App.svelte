@@ -18,30 +18,29 @@
   }
   let { data }: Props = $props();
 
-  let count = $state(0);
   let sidebarOpen = $state(false);
 
   const options: RevealContainerOptions = {
     border: {
       radius: 140,
-      color: "rgba(255, 255, 255, 0.65)",
+      color: "var(--glow-border)",
       widthPx: 2,
       fadeStopPct: 100,
     },
 
     hover: {
-      color: "rgba(255, 255, 255, 0.12)",
+      color: "var(--glow-hover)",
     },
 
     focus: {
       enabled: true,
-      color: "rgba(255, 255, 255, 0.8)",
+      color: "var(--accent)",
       glowPx: 0,
     },
 
     click: {
       enabled: true,
-      color: "rgba(255, 255, 255, 0.4)",
+      color: "var(--glow-click)",
 
       press: {
         scale: 0.98,
@@ -126,15 +125,10 @@
 </RevealGroup>
 
 <style>
-  :global(body) {
-    margin: 0;
-    background: #171717;
-    color: #e6e6e6;
-  }
-
   .cards {
     display: grid;
     gap: 12px;
+    overflow-wrap: anywhere;
   }
 
   .card-title {
@@ -143,17 +137,11 @@
     font-weight: 600;
   }
 
-  .card-description {
-    display: block;
-    margin-top: 8px;
-    color: #a0a0aa;
-  }
-
   .post-meta {
     display: block;
     margin-top: 16px;
     font-size: 0.8rem;
-    color: #909090;
+    color: var(--muted);
   }
 
   .card-description {
@@ -162,6 +150,6 @@
     overflow: hidden;
 
     margin-top: 8px;
-    color: #a0a0a0;
+    color: var(--secondary);
   }
 </style>

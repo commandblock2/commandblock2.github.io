@@ -1,0 +1,40 @@
+:root {
+    color-scheme: light dark;
+
+    --page: light-dark(#e6e6e6, #1b1b1f);
+    --sidebar: light-dark(#dedede, #202024);
+    --surface: light-dark(#f5f5f5, #2b2b30);
+    --text: light-dark(#1a1a1a, #e6e6e9);
+    --heading: light-dark(#000000, #fafafa);
+    --secondary: light-dark(#444444, #c2c2cb);
+    --muted: light-dark(#535353, #afb0ba);
+    --border: light-dark(#00000014, #3c3c44);
+    --outline: light-dark(#00000038, #51515c);
+    --accent: light-dark(#005a9e, #99c9ff);
+
+    --subtle: light-dark(#0000000d, #ffffff0d);
+    --selected: light-dark(#00000017, #ffffff17);
+    --glow-border: light-dark(#00000066, #ffffffa6);
+    --glow-hover: light-dark(#00000012, #ffffff1a);
+    --glow-click: light-dark(#00000040, #ffffff66);
+
+    background: var(--page);
+    color: var(--text);
+}
+
+:root[data-theme="light"] {
+    color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+}
+
+:focus-visible {
+    outline-color: var(--accent);
+}

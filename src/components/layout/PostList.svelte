@@ -45,7 +45,7 @@
         flex-shrink: 0;
         align-self: center;
         border-radius: 50%;
-        background: #999999;
+        background: var(--muted);
     }
 
     a {
@@ -62,7 +62,7 @@
 
     time {
         font-size: 0.85rem;
-        color: #999999;
+        color: var(--muted);
         white-space: nowrap;
     }
 

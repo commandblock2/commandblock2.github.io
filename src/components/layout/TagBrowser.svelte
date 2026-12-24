@@ -97,7 +97,7 @@
         min-height: 240px;
 
         padding-left: 24px;
-        border-left: 1px solid #353535;
+        border-left: 1px solid var(--border);
     }
 
     h2 {
@@ -109,7 +109,7 @@
 
     .post-count,
     .placeholder {
-        color: #999999;
+        color: var(--muted);
         font-size: 0.875rem;
     }
 
@@ -123,7 +123,7 @@
             padding-top: 16px;
 
             border-left: 0;
-            border-top: 1px solid #353535;
+            border-top: 1px solid var(--border);
         }
     }
 </style>

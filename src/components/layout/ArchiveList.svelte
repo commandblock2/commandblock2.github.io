@@ -107,7 +107,7 @@
 
         font-size: 1.5rem;
         font-weight: 400;
-        color: #e6e6e6;
+        color: var(--text);
     }
 
     .year-posts {
@@ -146,14 +146,14 @@
     }
 
     .post-date {
-        color: #999999;
+        color: var(--muted);
         font-size: 0.8rem;
         font-variant-numeric: tabular-nums;
         white-space: nowrap;
     }
 
     .post-title {
-        color: #e6e6e6;
+        color: var(--text);
         font-size: 0.9rem;
         overflow-wrap: anywhere;
     }

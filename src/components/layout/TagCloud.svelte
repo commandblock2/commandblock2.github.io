@@ -80,12 +80,12 @@
   }
 
   .tag-count {
-    color: #999999;
+    color: var(--muted);
     font-size: 0.75em;
     font-variant-numeric: tabular-nums;
   }
 
   .tag-cloud :global(.button[aria-pressed="true"]) {
-    background-color: #ffffff17;
+    background-color: var(--selected);
   }
 </style>

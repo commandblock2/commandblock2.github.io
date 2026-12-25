@@ -1,5 +1,6 @@
 <script lang="ts">
     import RevealButton from '../ui/RevealButton.svelte';
+    import BlogSearch from './BlogSearch.svelte';
     import ThemePicker from './ThemePicker.svelte';
 
     interface Breadcrumb {
@@ -42,6 +43,7 @@
             {/if}
         {/each}
     </nav>
+    <BlogSearch />
     <ThemePicker />
 </div>
 
@@ -65,7 +67,7 @@
         color: var(--text);
     }
 
-    [aria-current] {
+    nav a, [aria-current] {
         overflow: hidden;
         text-overflow: ellipsis;
         white-space: nowrap;
@@ -109,4 +111,5 @@
             display: none;
         }
     }
+
 </style>

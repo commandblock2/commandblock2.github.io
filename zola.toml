@@ -16,6 +16,9 @@ skip_content_templating = [
     "**/*.md"
 ]
 
+[search]
+index_format = "fuse_json"
+
 [markdown]
 
 [markdown.highlighting]

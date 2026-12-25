@@ -42,14 +42,9 @@
     /* Independent reveal parameters */
     --reveal-radius: 60px;
     --reveal-border-width: 1px;
-    --reveal-border-color: rgba(255, 255, 255, 0.5);
     --reveal-border-fade-stop: 100%;
     --reveal-border-transition: 150ms;
 
-    --reveal-hover-color: rgba(255, 255, 255, 0.1);
-    --reveal-click-color: rgba(255, 255, 255, 0.3);
-
-    --reveal-focus-color: rgba(255, 255, 255, 0.8);
     --reveal-focus-width: 1px;
     --reveal-focus-offset: -2px;
     --reveal-focus-glow: 0px;
@@ -70,7 +65,7 @@
     border-radius: 0;
     border: 0;
 
-    color: #e6e6e6;
+    color: var(--text);
     background: transparent;
 
     text-decoration: none;
@@ -79,16 +74,15 @@
 }
 
 .link:hover {
-    background-color: #ffffff08;
+    background-color: var(--subtle);
 }
 
 .link.active {
-    background-color: #ffffff15;
-    color: #ffffff;
+    color: var(--heading);
 }
 
 .link:focus-visible {
-    outline: 1px solid #cccccc;
+    outline: 1px solid var(--accent);
     outline-offset: -2px;
 }
 

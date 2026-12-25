@@ -48,13 +48,6 @@
 </div>
 
 <style>
-  :global(body) {
-    margin: 0;
-    font-family: system-ui, sans-serif;
-    background: #1b1b1f;
-    color: #dedee3;
-  }
-
   :global(*) {
     box-sizing: border-box;
   }
@@ -79,8 +72,8 @@
 
     padding: 0;
 
-    background: #202020;
-    border-right: 1px solid #ffffff0d;
+    background: var(--sidebar);
+    border-right: 1px solid var(--border);
   }
 
   .workspace {
@@ -100,8 +93,8 @@
     height: var(--topbar-height);
     padding: 0 var(--gap);
 
-    background: #1b1b1f;
-    border-bottom: 1px solid #ffffff0d;
+    background: var(--page);
+    border-bottom: 1px solid var(--border);
   }
 
   .columns {
@@ -127,13 +120,13 @@
     top: calc(var(--topbar-height) + var(--gap));
 
     padding-left: 20px;
-    border-left: 1px solid #ffffff20;
+    border-left: 1px solid var(--border);
   }
 
   .footer {
     padding: 20px var(--gap);
-    border-top: 1px solid #ffffff0d;
-    color: #999;
+    border-top: 1px solid var(--border);
+    color: var(--muted);
   }
 
   @media (max-width: 1200px) {
@@ -166,6 +159,10 @@
 
     .sidebar.mobile-open {
       display: block;
+    }
+
+    .topbar {
+      padding-inline: 16px;
     }
 
     .columns {

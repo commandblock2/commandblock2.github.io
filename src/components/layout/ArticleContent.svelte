@@ -46,18 +46,18 @@
         margin-bottom: 24px;
         padding-bottom: 16px;
 
-        border-bottom: 1px solid #353535;
+        border-bottom: 1px solid var(--border);
 
-        color: #999999;
+        color: var(--muted);
         font-size: 0.85rem;
     }
 
     .separator {
-        color: #666666;
+        color: var(--muted);
     }
 
     .article-body {
-        color: #d6d6d6;
+        color: var(--text);
 
         font-size: 1rem;
         line-height: 1.75;
@@ -73,7 +73,7 @@
     .article-body :global(h4),
     .article-body :global(h5),
     .article-body :global(h6) {
-        color: #eeeeee;
+        color: var(--heading);
         font-weight: 500;
         line-height: 1.4;
 
@@ -118,16 +118,14 @@
     /* Links */
 
     .article-body :global(a) {
-        color: #e0e0e0;
+        color: var(--accent);
 
         text-decoration: underline;
-        text-decoration-color: #777777;
         text-underline-offset: 3px;
     }
 
     .article-body :global(a:hover) {
-        color: #ffffff;
-        text-decoration-color: #ffffff;
+        color: var(--heading);
     }
 
     /* Media */
@@ -152,10 +150,10 @@
         margin: 1.5rem 0;
         padding: 8px 20px;
 
-        border-left: 3px solid #555555;
+        border-left: 3px solid var(--accent);
 
-        background: #ffffff04;
-        color: #aaaaaa;
+        background: var(--subtle);
+        color: var(--secondary);
     }
 
     .article-body :global(blockquote > :last-child) {
@@ -176,7 +174,7 @@
 
     .article-body :global(:not(pre) > code) {
         padding: 2px 5px;
-        background: #ffffff0c;
+        background: var(--subtle);
     }
 
     .article-body :global(pre) {
@@ -186,14 +184,19 @@
         padding: 16px;
         margin: 1.5rem 0;
 
-        background: #202020;
-        border: 1px solid #353535;
+        background: var(--surface);
+        border: 1px solid var(--border);
 
         overflow-x: auto;
 
         line-height: 1.6;
         white-space: pre;
         overflow-wrap: normal;
+    }
+
+    .article-body :global(pre.giallo) {
+        /* Override Zola's inline color-scheme so manual choices reach code tokens. */
+        color-scheme: inherit !important;
     }
 
     /* Tables */
@@ -211,11 +214,11 @@
     .article-body :global(th),
     .article-body :global(td) {
         padding: 8px 12px;
-        border: 1px solid #404040;
+        border: 1px solid var(--outline);
     }
 
     .article-body :global(th) {
-        background: #252525;
+        background: var(--subtle);
         font-weight: 500;
         text-align: left;
     }
@@ -226,7 +229,7 @@
         margin: 2rem 0;
 
         border: 0;
-        border-top: 1px solid #353535;
+        border-top: 1px solid var(--border);
     }
 
     .article-body :global(> :first-child) {

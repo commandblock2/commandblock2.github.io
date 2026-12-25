@@ -35,6 +35,6 @@
         margin: 0 0 16px;
         font-size: 1.05rem;
         font-weight: 500;
-        color: #b0b0b0;
+        color: var(--secondary);
     }
 </style>

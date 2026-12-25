@@ -204,7 +204,7 @@
   }
 
   .selector.selected :global(.button) {
-    background-color: #ffffff17;
+    background-color: var(--selected);
   }
 
   .selector :global(.reveal-press-content) {
@@ -231,7 +231,7 @@
   }
 
   .category-count {
-    color: #999999;
+    color: var(--muted);
     font-size: 0.75rem;
   }
 
@@ -244,7 +244,7 @@
     width: 18px;
     height: 18px;
 
-    color: #b0b0b0;
+    color: var(--secondary);
   }
 
   .icon-slot svg {
@@ -265,8 +265,8 @@
     width: 8px;
     height: 8px;
 
-    border-right: 1.5px solid #b0b0b0;
-    border-bottom: 1.5px solid #b0b0b0;
+    border-right: 1.5px solid var(--secondary);
+    border-bottom: 1.5px solid var(--secondary);
 
     transform: translateY(-2px) rotate(45deg);
 
@@ -310,7 +310,7 @@
     min-height: 240px;
 
     padding-left: 24px;
-    border-left: 1px solid #353535;
+    border-left: 1px solid var(--border);
   }
 
   .category-detail h2 {
@@ -322,7 +322,7 @@
 
   .post-count,
   .placeholder {
-    color: #999999;
+    color: var(--muted);
     font-size: 0.875rem;
   }
 
@@ -338,7 +338,7 @@
       padding-top: 16px;
 
       border-left: 0;
-      border-top: 1px solid #353535;
+      border-top: 1px solid var(--border);
     }
   }
 

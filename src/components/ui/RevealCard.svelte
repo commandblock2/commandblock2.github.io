@@ -42,9 +42,9 @@
     padding: 24px;
 
     border-radius: inherit;
-    border: 1px solid #ffffff15;
+    border: 1px solid var(--border);
 
-    background: rgba(255, 255, 255, 0.07);
+    background: var(--surface);
 
     color: inherit;
     font: inherit;
@@ -59,7 +59,7 @@
   }
 
   .card:focus-visible {
-    outline: 2px solid #cccccc;
+    outline: 2px solid var(--accent);
     outline-offset: 3px;
   }
 </style>

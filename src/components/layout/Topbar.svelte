@@ -1,5 +1,7 @@
 <script lang="ts">
     import RevealButton from '../ui/RevealButton.svelte';
+    import BlogSearch from './BlogSearch.svelte';
+    import ThemePicker from './ThemePicker.svelte';
 
     interface Breadcrumb {
         label: string;
@@ -41,6 +43,8 @@
             {/if}
         {/each}
     </nav>
+    <BlogSearch />
+    <ThemePicker />
 </div>
 
 <style>
@@ -56,22 +60,30 @@
         display: flex;
         align-items: center;
         gap: 12px;
+        min-width: 0;
+        margin-inline-end: auto;
 
         font-size: 0.875rem;
-        color: #e6e6e6;
+        color: var(--text);
+    }
+
+    nav a, [aria-current] {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
     }
 
     a {
-        color: #a0a0a0;
+        color: var(--muted);
         text-decoration: none;
     }
 
     a:hover {
-        color: #ffffff;
+        color: var(--heading);
     }
 
     .separator {
-        color: #707070;
+        color: var(--muted);
     }
 
     .menu-toggle {
@@ -83,4 +95,21 @@
             display: block;
         }
     }
+
+    @media (max-width: 480px) {
+        .topbar-content, nav {
+            gap: 8px;
+        }
+
+        nav a:not(:last-of-type), nav a:not(:last-of-type) + .separator {
+            display: none;
+        }
+    }
+
+    @media (max-width: 380px) {
+        .separator, a ~ [aria-current] {
+            display: none;
+        }
+    }
+
 </style>

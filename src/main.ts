@@ -4,6 +4,7 @@ import App from './App.svelte';
 import { loadBlogData } from './lib/zola';
 
 import 'fluent-reveal-svelte/styles/reveal.css';
+import './theme.css';
 
 const target = document.getElementById('app');
 

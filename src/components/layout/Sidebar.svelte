@@ -84,10 +84,14 @@
     margin-bottom: 20px;
   }
 
-.placeholder {
-    background: #404040;
-    color: #ffffff;
-}
+  .placeholder {
+    display: grid;
+    place-items: center;
+    font-size: 2rem;
+    font-weight: 600;
+    background: var(--selected);
+    color: var(--heading);
+  }
 
   .title {
     display: block;
@@ -99,7 +103,7 @@
   }
 
 .subtitle {
-    color: #a0a0a0;
+    color: var(--muted);
 }
 
 nav {
@@ -116,7 +120,7 @@ nav {
 
 .bottom {
     padding: 16px 24px;
-    color: #a0a0a0;
+    color: var(--muted);
     font-size: 0.75rem;
 }
 </style>

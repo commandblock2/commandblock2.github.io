@@ -70,9 +70,6 @@
   .button-host {
     --reveal-radius: 60px;
     --reveal-border-width: 1px;
-    --reveal-border-color: #ffffff80;
-    --reveal-hover-color: #ffffff18;
-    --reveal-click-color: #ffffff40;
 
     display: inline-flex;
     width: fit-content;
@@ -99,12 +96,12 @@
   /* Variants */
 
   [data-variant="filled"] .button {
-    background-color: #ffffff0d;
+    background-color: var(--subtle);
   }
 
   [data-variant="outlined"] .button {
     background-color: transparent;
-    border-color: #404040;
+    border-color: var(--outline);
   }
 
   /* Sizes */
@@ -140,7 +137,7 @@
   }
 
   .button:focus-visible {
-    outline: 1px solid #cccccc;
+    outline: 1px solid var(--accent);
     outline-offset: -2px;
   }
 </style>

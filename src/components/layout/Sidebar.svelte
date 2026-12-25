@@ -79,7 +79,7 @@
     display: block;
     width: 96px;
     height: 96px;
-    border-radius: 50%;
+    border-radius: 0%;
     object-fit: cover;
     margin-bottom: 20px;
   }

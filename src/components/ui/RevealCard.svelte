@@ -33,7 +33,7 @@
 
 <style>
   .card-host {
-    border-radius: 12px;
+    border-radius: 0px;
   }
 
   .card {

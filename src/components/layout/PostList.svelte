@@ -44,7 +44,7 @@
         height: 5px;
         flex-shrink: 0;
         align-self: center;
-        border-radius: 50%;
+        border-radius: 0%;
         background: var(--muted);
     }
 

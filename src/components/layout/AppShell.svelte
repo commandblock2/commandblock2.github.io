@@ -115,6 +115,11 @@
     min-width: 0;
   }
 
+  .content:has(> :global(article)) {
+    width: min(100%, 70ch);
+    justify-self: center;
+  }
+
   .right-panel {
     position: sticky;
     top: calc(var(--topbar-height) + var(--gap));
